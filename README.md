@@ -1,225 +1,218 @@
-# 🚀 GA02: Multi-Document Hybrid RAG Search Engine
-*(Document Retrieval + Real-Time Web Search)*
+# ⚡ Hybrid RAG Search Engine — Multi-Document + Real-Time Web Intelligence
 
-## Video_Link : https://drive.google.com/file/d/1hN9EwD0YSRetrEs7azxZBvBN1z-_pq5q/view?usp=sharing
-
----
-
-## 📌 Project Overview
-
-This project implements a **Hybrid Retrieval-Augmented Generation (RAG) Search Engine** that combines:
-
-- Semantic search over multiple local documents
-- Real-time web search using Tavily
-- Citation-aware answer generation
-- An interactive Streamlit-based chatbot UI
-
-The system mirrors real-world **enterprise AI copilots** that intelligently blend **private knowledge bases** with **live internet data**, while maintaining **source transparency** and **answer grounding**.
+**An AI-powered search assistant that blends private documents with live web knowledge to produce grounded, citation-aware answers.**
 
 ---
 
-## 🎯 Objectives
+## 🚀 What This Project Does
 
-The primary goals of this project are to:
+This project implements a **Hybrid Retrieval-Augmented Generation (RAG) System** that can:
 
-- Build a searchable knowledge base from multiple unstructured documents
-- Perform semantic retrieval using FAISS
-- Integrate real-time web search via Tavily
-- Dynamically route queries between:
-  - 📄 Document-based search
-  - 🌐 Web-based search
-  - 🔀 Hybrid search
-- Generate grounded answers with clear citations
-- Provide a clean, user-friendly Streamlit UI
+* 🧾 Understand and search across **multiple uploaded documents**
+* 🌍 Fetch **real-time information from the web** using Tavily
+* 🧠 Decide automatically whether a query needs:
+
+  * Document search
+  * Web search
+  * Or a Hybrid response
+* 🧩 Combine contexts intelligently and generate **grounded, cited answers**
+* 💬 Provide an **interactive chatbot interface** using Streamlit
+
+Think of it as a **personal AI research assistant** that can learn from your files and the internet at the same time.
 
 ---
 
-## 🧠 System Architecture
+## 🎯 Why This Project Matters
 
+Hybrid RAG systems are increasingly used in:
+
+* Enterprise AI copilots
+* Knowledge management tools
+* Research assistants
+* Internal AI chat platforms
+
+This project demonstrates **how to fuse private knowledge bases with live information responsibly and transparently**.
+
+---
+
+## 🧠 System Flow (High-Level)
+
+```
 User Query
-│
-▼
-Query Classification (Document / Web / Hybrid)
-│
-├── FAISS Vector Search (Local Docs)
-├── Tavily Web Search (Real-Time)
-▼
+   │
+   ▼
+Query Classifier ──► (Document / Web / Hybrid)
+   │
+   ├── Local Vector Search (FAISS)
+   ├── Tavily Web Search
+   ▼
 Context Assembly
-▼
-LLM (Groq via LangChain)
-▼
-Answer + Citations
-▼
-Streamlit UI
-
-
----
-
-## 🛠 Tech Stack (Strictly Followed)
-
-| Component | Technology |
-|---------|------------|
-| Language | Python |
-| LLM Orchestration | LangChain |
-| LLM Provider | Groq |
-| Vector Database | FAISS |
-| Embeddings | Sentence-Transformers |
-| Web Search | Tavily |
-| UI | Streamlit |
+   ▼
+LLM via Groq + LangChain
+   ▼
+Answer + Source Citations
+   ▼
+Streamlit Chat UI
+```
 
 ---
 
-## 📂 Project Structure
+## 🛠 Tech Stack
 
-GA02_Hybrid_RAG/
+| Module       | Technology            |
+| ------------ | --------------------- |
+| Programming  | Python                |
+| Framework    | LangChain             |
+| LLM Backend  | Groq                  |
+| Embeddings   | Sentence-Transformers |
+| Vector Store | FAISS                 |
+| Web Search   | Tavily API            |
+| UI           | Streamlit             |
+
+---
+
+## 📁 Folder Structure
+
+```
+Hybrid_RAG_Search_Engine/
 │
-├── app.py # Streamlit UI
-├── config.py # Configuration & constants
-├── loaders.py # PDF / TXT / Wikipedia loaders
-├── models.py # Unified document schemas
-├── text_utils.py # Text cleaning & chunking
-├── vectorstore.py # FAISS indexing & loading
-├── web_search.py # Tavily integration
-├── rag_pipeline.py # Hybrid RAG logic
+├── app.py              # Streamlit UI
+├── rag_pipeline.py     # Hybrid RAG workflow
+├── vectorstore.py      # FAISS indexing
+├── web_search.py       # Tavily integration
+├── loaders.py          # PDF / TXT loaders
+├── text_utils.py       # Chunking + cleaning
+├── config.py           # Keys & constants
 ├── requirements.txt
 ├── .env
 │
-├── data/
-│ ├── documents/ # Uploaded files
-│ └── faiss_index/ # Saved FAISS index
-│
-└── venv/
-
+└── data/
+   ├── documents/
+   └── faiss_index/
+```
 
 ---
 
-## 📥 Data Sources
+## ✨ Core Features
 
-### Local Knowledge Base
-- PDF documents
-- Text files
-- Wikipedia pages (LangChain loader)
+### 🔹 Multi-Document Knowledge Base
 
-### Real-Time Knowledge
-- Tavily web search results:
-  - News
-  - Current events
-  - Recent research
-  - Live statistics
+* Upload PDFs and text files
+* Automatic chunking + metadata tracking
 
----
+### 🔹 Semantic Vector Search
 
-## 🧩 Key Features
+* FAISS similarity retrieval
+* Overlap-based recursive chunking
 
-### ✅ Multi-Document Ingestion
-- Supports PDFs, TXT files, and Wikipedia pages
-- Unified metadata schema for traceability
+### 🔹 Hybrid Reasoning Mode
 
-### ✅ Semantic Search
-- Recursive chunking with overlap
-- FAISS-based vector similarity search
+* Routes query to:
 
-### ✅ Hybrid RAG Pipeline
-- Intelligent query routing
-- Document-only, web-only, or hybrid context assembly
+  * 📄 Local documents
+  * 🌐 Web
+  * 🔀 Both (Hybrid)
 
-### ✅ Citation-Aware Answers
-- Distinguishes between:
-  - `[Doc]` document sources
-  - `[Web]` Tavily search sources
+### 🔹 Citation-Friendly Responses
 
-### ✅ Streamlit UI
-- Upload & index documents
-- Toggle web search ON/OFF
-- Answer & source tabs
-- Visual route indicators:
-  - 📄 Document-based
-  - 🌐 Web-based
-  - 🔀 Hybrid
+Sources are labeled as:
+
+* `[Doc]` — Local document reference
+* `[Web]` — Tavily search source
+
+### 🔹 Streamlit Chat Interface
+
+* Upload → Index → Ask
+* Toggle web mode ON/OFF
+* Separate Answer & Sources panel
 
 ---
 
-## 🔒 Document Grounding Behavior
+## 🛡 Grounded Response Policy
 
-When **Tavily Web Search is OFF**, the system:
+When **Web Search = OFF**:
 
-- Answers **only if the information exists in uploaded documents**
-- Otherwise responds:
-
+> The system answers **only from uploaded documents**
+> If info is missing, it responds:
+>
 > **“The answer is not available in the provided documents.”**
 
-This ensures **strict document grounding** and prevents hallucinations.
+This prevents hallucinations and enforces **strict knowledge grounding**.
 
 ---
 
-## 🧪 Evaluation Scenarios
+## 🧪 Test Scenarios
 
-| Scenario | Expected Behavior |
-|--------|-------------------|
-| Static knowledge query | Retrieved from documents |
-| Real-time factual query | Retrieved via Tavily |
-| Hybrid reasoning query | Combined document + web context |
-
----
-
-## 📊 Quality Assessment
-
-### Strengths
-- Modular and scalable architecture
-- Clear source attribution
-- Real-time + private knowledge fusion
-- Production-style UI
-
-### Limitations
-- Rule-based query classification
-- No re-ranking of retrieved chunks
-- No automatic top-N document summarization
-
-### Future Enhancements
-- ML-based query classifier
-- Chunk re-ranking (Cross-Encoder)
-- Document-level summarization
-- Conversation memory
-- Authentication for enterprise use
+| Query Type           | Expected Behavior          |
+| -------------------- | -------------------------- |
+| Document-based fact  | Retrieved from local files |
+| Real-time question   | Retrieved from web         |
+| Mixed / context-rich | Hybrid retrieval           |
 
 ---
 
-## ⚙️ Setup Instructions
+## 🚧 Current Limitations
+
+* Rule-based query classifier
+* No cross-encoder re-ranking
+* No conversation memory yet
+
+### 🛠 Planned Enhancements
+
+* ML-based query classification
+* Reranking with cross-encoders
+* Document summarization mode
+* Secure authentication options
+
+---
+
+### Screenshot
+
+<img width="1916" height="1006" alt="image" src="https://github.com/user-attachments/assets/ad1fa616-9b4f-4613-b54b-3437f72e4903" />
+
+---
+
+## ⚙️ Installation & Setup
 
 ### 1️⃣ Create Virtual Environment
+
 ```bash
 python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
+venv\Scripts\activate   # Windows
+```
 
-2️⃣ Install Dependencies
--pip install -r requirements.txt
+### 2️⃣ Install Dependencies
 
-3️⃣ Configure .env
+```bash
+pip install -r requirements.txt
+```
+
+### 3️⃣ Add API Keys to `.env`
+
+```
 GROQ_API_KEY=your_groq_key
 TAVILY_API_KEY=your_tavily_key
+```
 
-4️⃣ Run the App
+### 4️⃣ Run Application
+
+```bash
 streamlit run app.py
-
-🏁 Final Outcome
-
-By completing this project, the following learning outcomes are demonstrated:
-
-✅ Multi-document RAG system design
-
-✅ Hybrid retrieval (vector + web)
-
-✅ Tavily real-time search integration
-
-✅ Citation-aware answer generation
-
-✅ Practical LangChain + Streamlit skills
-
-
-👤 Author
-
-Jatin Kanyan
-AI / Data Science Practitioner
-
+```
 
 ---
+
+## 🏁 Learning Outcomes
+
+✔ Practical understanding of **Hybrid RAG pipelines**
+✔ Experience with **FAISS, LangChain & Groq**
+✔ Real-time web search integration
+✔ Building **grounded & citation-aware responses**
+✔ Deployment-ready **Streamlit chatbot interface**
+
+---
+
+## 👤 Author
+
+**Dhruv Mehta**
+AI & Data Science Enthusiast
